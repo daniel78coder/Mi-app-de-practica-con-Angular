@@ -1,0 +1,33 @@
+<nav class="sidebar">
+  <mat-list>
+    <mat-list-item
+      *ngFor="let item of menuItems"
+      [class.divider]="item.type === 'divider'"
+      class="menu-item">
+
+      <!-- Items de navegación -->
+      <a
+        *ngIf="item.path"
+        mat-list-item
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        class="nav-link">
+        <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+        <span class="menu-label">{{ item.label }}</span>
+      </a>
+
+      <!-- Items de acción -->
+      <button
+        *ngIf="item.action"
+        mat-list-item
+        (click)="onMenuItemClick(item.action)"
+        class="action-button">
+        <mat-icon class="menu-icon">{{ item.icon }}</mat-icon>
+        <span class="menu-label">{{ item.label }}</span>
+      </button>
+
+      <!-- Divisor -->
+      <div *ngIf="item.type === 'divider'" class="menu-divider"></div>
+    </mat-list-item>
+  </mat-list>
+</nav>

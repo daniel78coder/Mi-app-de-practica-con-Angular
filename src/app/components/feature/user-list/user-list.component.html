@@ -1,0 +1,101 @@
+<div class="user-list">
+  <!-- Header -->
+  <div class="user-list-header">
+    <div class="header-content">
+      <h2>Lista de Contactos</h2>
+      <p class="subtitle">Administra y contacta a tus usuarios</p>
+    </div>
+
+    <div class="user-count-container" *ngIf="searchTerm">
+      <span class="user-count">
+        {{ filteredCount }} de {{ totalCount }} usuarios
+      </span>
+    </div>
+  </div>
+
+  <!-- Search Box -->
+  <app-search-box
+    (searchChange)="onSearchChange($event)"
+    placeholder="Buscar por nombre, email o rol...">
+  </app-search-box>
+
+  <!-- Users List -->
+  <div class="users-container">
+    <mat-list class="users-list">
+      <mat-list-item *ngFor="let user of filteredUsers" class="user-item">
+        <!-- Avatar -->
+        <div matListItemAvatar class="user-avatar">
+          {{ user.name.charAt(0) | uppercase }}
+        </div>
+
+        <!-- User Info -->
+        <div matListItemTitle class="user-info">
+          <div class="user-main-info">
+            <strong class="user-name">{{ user.name }}</strong>
+            <mat-chip class="role-chip" [color]="getRoleColor(user.role)" selected>
+              {{ user.role }}
+            </mat-chip>
+          </div>
+
+          <div matListItemLine class="user-contact-info">
+            <div class="contact-item"
+                 (click)="onEmailClick(user.email)"
+                 [class.clickable]="hasEmail(user.email)"
+                 [class.disabled]="!hasEmail(user.email)">
+              <mat-icon class="contact-icon">email</mat-icon>
+              <span class="email" [class.no-data]="!hasEmail(user.email)">
+                {{ user.email || 'Email no disponible' }}
+              </span>
+            </div>
+
+            <div class="contact-item"
+                 (click)="onPhoneClick(user.phone)"
+                 [class.clickable]="hasPhone(user.phone)"
+                 [class.disabled]="!hasPhone(user.phone)">
+              <mat-icon class="contact-icon">phone</mat-icon>
+              <span class="phone" [class.no-data]="!hasPhone(user.phone)">
+                {{ user.phone ? (user.phone | formatPhone) : 'Teléfono no disponible' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div matListItemMeta class="user-actions">
+          <button
+            mat-icon-button
+            color="primary"
+            [disabled]="!hasEmail(user.email)"
+            (click)="onEmailClick(user.email)"
+            matTooltip="Enviar email">
+            <mat-icon>email</mat-icon>
+          </button>
+
+          <button
+            mat-icon-button
+            color="accent"
+            [disabled]="!hasPhone(user.phone)"
+            (click)="onPhoneClick(user.phone)"
+            matTooltip="Llamar">
+            <mat-icon>phone</mat-icon>
+          </button>
+        </div>
+      </mat-list-item>
+    </mat-list>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredUsers.length === 0" class="no-users">
+      <mat-icon class="no-users-icon">group</mat-icon>
+      <div *ngIf="searchTerm; else noUsersAtAll" class="no-users-message">
+        <h3>No se encontraron usuarios</h3>
+        <p>No hay resultados para "{{ searchTerm }}"</p>
+      </div>
+      <ng-template #noUsersAtAll>
+        <div class="no-users-message">
+          <h3>No hay usuarios</h3>
+          <p>No hay usuarios para mostrar en este momento</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

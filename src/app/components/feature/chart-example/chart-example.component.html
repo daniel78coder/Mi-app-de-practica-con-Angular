@@ -1,0 +1,41 @@
+<app-custom-card [title]="title" [subtitle]="getChartSubtitle()" gradient="primary">
+  <div class="chart-container">
+    <!-- Gráfico de Barras -->
+    <div *ngIf="type === 'bar'" class="bar-chart">
+      <div *ngFor="let item of chartData" class="bar-item">
+        <span class="bar-label">{{ item.label }}</span>
+        <div class="bar-track">
+          <div
+            class="bar-fill"
+            [style.backgroundColor]="item.color"
+            [style.width]="getBarWidth(item.value) + '%'">
+          </div>
+        </div>
+        <span class="bar-value">{{ item.value }}</span>
+      </div>
+    </div>
+
+    <!-- Gráfico de Pie -->
+    <div *ngIf="type === 'pie'" class="pie-chart">
+      <div class="pie-container">
+        <div *ngFor="let item of chartData; let i = index"
+             class="pie-segment"
+             [style.backgroundColor]="item.color"
+             [style.transform]="getPieTransform(i)">
+        </div>
+      </div>
+      <div class="pie-legend">
+        <div *ngFor="let item of chartData" class="legend-item">
+          <span class="legend-color" [style.backgroundColor]="item.color"></span>
+          <span class="legend-label">{{ item.label }}</span>
+          <span class="legend-value">{{ item.value }} ({{ getPercentage(item.value).toFixed(1) }}%)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje sin datos -->
+    <div *ngIf="chartData.length === 0" class="no-data">
+      No hay datos para mostrar
+    </div>
+  </div>
+</app-custom-card>

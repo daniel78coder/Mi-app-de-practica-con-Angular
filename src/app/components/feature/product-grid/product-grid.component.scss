@@ -1,0 +1,97 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.product-content {
+  cursor: pointer;
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 12px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.product-details {
+  margin-bottom: 15px;
+}
+
+.product-description {
+  color: #666;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 2; /* ← Propiedad estándar */
+  box-orient: vertical; /* ← Propiedad estándar */
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8em;
+}
+
+.product-category {
+  background: #e9ecef;
+  padding: 4px 8px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.product-stock {
+  padding: 4px 8px;
+  border-radius: 12px;
+
+  &.in-stock {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  &:not(.in-stock) {
+    background: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.product-actions {
+  margin-top: 15px;
+}
+
+.no-products {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-style: italic;
+  grid-column: 1 / -1;
+}
+
+// Tema oscuro
+body.dark {
+  .product-description {
+    color: #a0aec0;
+  }
+
+  .product-category {
+    background: #2d3748;
+    color: #e2e8f0;
+  }
+
+  .no-products {
+    color: #718096;
+  }
+}

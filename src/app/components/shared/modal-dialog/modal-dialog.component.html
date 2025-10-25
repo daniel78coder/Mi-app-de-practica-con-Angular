@@ -1,0 +1,23 @@
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ title }}</h3>
+      <button mat-icon-button (click)="closeModal()" class="close-btn">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+
+    <div class="modal-actions">
+      <button mat-button (click)="closeModal()" class="cancel-btn">
+        Cancelar
+      </button>
+      <button mat-raised-button color="primary" (click)="confirm()" class="confirm-btn">
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>

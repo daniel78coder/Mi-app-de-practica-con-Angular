@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+  <!-- Título -->
+  <app-custom-card
+    title="📊 Dashboard de Analytics"
+    subtitle="Estadísticas y métricas de la aplicación"
+    gradient="primary">
+  </app-custom-card>
+
+  <!-- Grid de estadísticas -->
+  <div class="stats-grid">
+    <!-- Total de eventos -->
+    <app-custom-card
+      title="📈 Eventos Totales"
+      subtitle="Todos los eventos registrados"
+      gradient="success">
+
+      <div class="stat-main">
+        <span class="stat-number">{{ totalEvents }}</span>
+        <span class="stat-label">eventos</span>
+      </div>
+    </app-custom-card>
+
+    <!-- Navegación -->
+    <app-custom-card
+      title="🧭 Navegación"
+      subtitle="Eventos de navegación"
+      gradient="warning">
+
+      <div class="stat-main">
+        <span class="stat-number">{{ navigationEvents.length }}</span>
+        <span class="stat-label">vistas de página</span>
+      </div>
+    </app-custom-card>
+
+    <!-- Interacciones -->
+    <app-custom-card
+      title="👆 Interacciones"
+      subtitle="Clics y acciones de usuario"
+      gradient="success">
+
+      <div class="stat-main">
+        <span class="stat-number">{{ interactionEvents.length }}</span>
+        <span class="stat-label">acciones</span>
+      </div>
+    </app-custom-card>
+
+    <!-- Usuarios -->
+    <app-custom-card
+      title="👥 Usuarios"
+      subtitle="Datos del sistema"
+      gradient="warning">
+
+      <div class="stat-main">
+        <span class="stat-number">{{ userCount }}</span>
+        <span class="stat-label">usuarios</span>
+      </div>
+    </app-custom-card>
+  </div>
+
+  <!-- Eventos recientes -->
+  <app-custom-card
+    title="🕒 Eventos Recientes"
+    subtitle="Últimas 5 actividades"
+    gradient="primary">
+
+    <mat-list>
+      <mat-list-item *ngFor="let event of getRecentEvents()" class="event-item">
+        <div class="event-content">
+          <span class="event-name">{{ event.name }}</span>
+          <span class="event-category">{{ event.category }}</span>
+          <span class="event-time">{{ event.timestamp | date:'HH:mm:ss' }}</span>
+        </div>
+        <span class="event-label" *ngIf="event.label">{{ event.label }}</span>
+      </mat-list-item>
+    </mat-list>
+
+    <div *ngIf="getRecentEvents().length === 0" class="no-events">
+      No hay eventos registrados
+    </div>
+  </app-custom-card>
+
+  <!-- Acciones -->
+  <app-custom-card
+    title="⚙️ Acciones"
+    subtitle="Gestionar analytics"
+    gradient="success">
+
+    <div class="action-buttons">
+      <button mat-raised-button color="primary" (click)="loadAnalyticsData()">
+        🔄 Actualizar
+      </button>
+      <button mat-stroked-button color="warn" (click)="clearAnalytics()">
+        🗑️ Limpiar Analytics
+      </button>
+    </div>
+  </app-custom-card>
+</div>

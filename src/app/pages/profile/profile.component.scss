@@ -1,0 +1,99 @@
+@import '../../../../styles.scss';
+
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: white;
+  }
+}
+
+.user-info {
+  h3 {
+    margin: 0 0 4px 0;
+    color: #333;
+  }
+
+  .user-email {
+    margin: 0 0 8px 0;
+    color: #666;
+  }
+
+  .user-role {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.8em;
+    font-weight: 500;
+  }
+}
+
+.edit-btn, .save-btn {
+  @include modern-button;
+}
+
+.profile-form, .password-form {
+  margin-top: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Tema oscuro
+body.dark {
+  .user-info {
+    h3 {
+      color: #e2e8f0;
+    }
+
+    .user-email {
+      color: #a0aec0;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@import '../../../../styles.scss';
+
+.search-container {
+  margin: 20px 0;
+}
+
+.search-field {
+  width: 100%;
+
+  .mat-form-field-outline {
+    border-radius: 25px;
+  }
+}
+
+.clear-btn {
+  margin-right: -8px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+// Tema oscuro
+body.dark {
+  .search-field {
+    .mat-form-field-outline {
+      color: rgba(255, 255, 255, 0.3);
+    }
+  }
+}

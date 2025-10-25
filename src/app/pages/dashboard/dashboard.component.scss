@@ -1,0 +1,130 @@
+@import '../../../../styles.scss';
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-main {
+  text-align: center;
+  padding: 20px 0;
+
+  .stat-number {
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #667eea;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.9em;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.event-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-name {
+  font-weight: 600;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.event-category {
+  font-size: 0.8em;
+  color: #666;
+  text-transform: capitalize;
+}
+
+.event-time {
+  font-size: 0.8em;
+  color: #999;
+}
+
+.event-label {
+  font-size: 0.8em;
+  color: #667eea;
+  background: #f0f4ff;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.no-events {
+  text-align: center;
+  color: #999;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+
+  button {
+    @include modern-button;
+    flex: 1;
+  }
+}
+
+// Tema oscuro
+body.dark {
+  .stat-main {
+    .stat-label {
+      color: #a0aec0;
+    }
+  }
+
+  .event-item {
+    border-bottom-color: #4a5568;
+  }
+
+  .event-name {
+    color: #e2e8f0;
+  }
+
+  .event-category {
+    color: #a0aec0;
+  }
+
+  .event-time {
+    color: #718096;
+  }
+
+  .event-label {
+    color: #90cdf4;
+    background: #2a4365;
+  }
+
+  .no-events {
+    color: #718096;
+  }
+}

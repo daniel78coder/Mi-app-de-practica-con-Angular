@@ -1,0 +1,18 @@
+.form-container {
+  max-width: 500px;
+  margin: 20px 0;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.submit-btn {
+  align-self: flex-start;
+}

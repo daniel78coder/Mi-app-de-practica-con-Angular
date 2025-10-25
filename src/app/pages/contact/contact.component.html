@@ -1,0 +1,107 @@
+<div class="contact-container">
+  <app-custom-card
+    title="📞 Contáctanos"
+    subtitle="Estamos aquí para ayudarte"
+    gradient="primary">
+
+    <!-- Alerta de éxito -->
+    <app-alert-message
+      *ngIf="showSuccessAlert"
+      type="success"
+      message="¡Mensaje enviado correctamente! Te contactaremos pronto."
+      [dismissible]="true"> <!-- ← Usar binding [] para boolean -->
+    </app-alert-message>
+
+    <div class="contact-content">
+      <div class="contact-info">
+        <h3>Información de Contacto</h3>
+        <div class="contact-item">
+          <mat-icon>email</mat-icon>
+          <span>contacto@miapp.com</span>
+        </div>
+        <div class="contact-item">
+          <mat-icon>phone</mat-icon>
+          <span>+1 (555) 123-4567</span>
+        </div>
+        <div class="contact-item">
+          <mat-icon>location_on</mat-icon>
+          <span>123 Calle Principal, Ciudad</span>
+        </div>
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre completo</mat-label>
+            <input matInput formControlName="name" placeholder="Tu nombre">
+            <mat-error *ngIf="contactForm.get('name')?.hasError('required')">
+              El nombre es requerido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="tu@email.com">
+            <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
+              El email es requerido
+            </mat-error>
+            <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+              Email inválido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Asunto</mat-label>
+            <input matInput formControlName="subject" placeholder="Asunto del mensaje">
+            <mat-error *ngIf="contactForm.get('subject')?.hasError('required')">
+              El asunto es requerido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Método de contacto preferido</mat-label>
+            <mat-select formControlName="contactMethod">
+              <mat-option value="email">Email</mat-option>
+              <mat-option value="phone">Teléfono</mat-option>
+              <mat-option value="whatsapp">WhatsApp</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Mensaje</mat-label>
+            <textarea
+              matInput
+              formControlName="message"
+              placeholder="Escribe tu mensaje aquí..."
+              rows="5">
+            </textarea>
+            <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
+              El mensaje es requerido
+            </mat-error>
+            <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
+              Mínimo 10 caracteres
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="!contactForm.valid"
+          class="submit-btn">
+          <mat-icon>send</mat-icon>
+          Enviar Mensaje
+        </button>
+      </form>
+    </div>
+  </app-custom-card>
+</div>

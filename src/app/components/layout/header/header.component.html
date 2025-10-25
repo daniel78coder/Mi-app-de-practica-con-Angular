@@ -1,0 +1,26 @@
+<mat-toolbar color="primary">
+  <span class="title">{{ appTitle }}</span>
+
+  <div class="nav-buttons">
+    <button mat-button routerLink="/home" routerLinkActive="active">
+      <mat-icon>home</mat-icon>
+      Inicio
+    </button>
+
+    <button mat-button routerLink="/about" routerLinkActive="active">
+      <mat-icon>info</mat-icon>
+      Acerca de
+    </button>
+
+    <!-- Nueva opción del Dashboard -->
+    <button mat-button routerLink="/dashboard" routerLinkActive="active">
+      <mat-icon>analytics</mat-icon>
+      Dashboard
+    </button>
+
+    <!-- Botón para cambiar tema -->
+    <button mat-icon-button (click)="toggleTheme()" class="theme-toggle">
+      <mat-icon>{{ getThemeIcon() }}</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>

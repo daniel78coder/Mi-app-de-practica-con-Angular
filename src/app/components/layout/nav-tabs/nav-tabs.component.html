@@ -1,0 +1,15 @@
+<nav class="tabs-container">
+  <mat-tab-group>
+    <mat-tab *ngFor="let link of navLinks">
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </ng-template>
+
+      <div class="tab-content">
+        <!-- El contenido se carga via router-outlet en app.component -->
+        <p>Navegando a: {{ link.label }}</p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</nav>

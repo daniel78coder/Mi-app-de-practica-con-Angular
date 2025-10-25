@@ -1,0 +1,14 @@
+<div *ngIf="isVisible" class="alert" [class]="'alert-' + type">
+  <div class="alert-content">
+    <mat-icon class="alert-icon">{{ alertIcon }}</mat-icon>
+    <span class="alert-message">{{ message }}</span>
+  </div>
+
+  <button
+    *ngIf="dismissible"
+    mat-icon-button
+    (click)="dismiss()"
+    class="alert-close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

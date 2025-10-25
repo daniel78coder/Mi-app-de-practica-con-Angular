@@ -1,0 +1,38 @@
+<div class="product-grid">
+  <div *ngFor="let product of products" class="product-item">
+    <app-custom-card
+      [title]="product.name"
+      [subtitle]="formatPrice(product.price)"
+      gradient="primary">
+
+      <div class="product-content" (click)="onProductClick(product)">
+        <div class="product-image" *ngIf="product.imageUrl">
+          <img [src]="product.imageUrl" [alt]="product.name">
+        </div>
+
+        <div class="product-details">
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-meta">
+            <span class="product-category">{{ product.category }}</span>
+            <span class="product-stock" [class.in-stock]="product.inStock">
+              {{ product.inStock ? 'En stock' : 'Sin stock' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <app-custom-button
+            label="Agregar al carrito"
+            icon="shopping_cart"
+            [disabled]="!product.inStock"
+            (onClick)="onAddToCart(product)">  
+          </app-custom-button>
+        </div>
+      </div>
+    </app-custom-card>
+  </div>
+
+  <div *ngIf="products.length === 0" class="no-products">
+    No hay productos disponibles
+  </div>
+</div>

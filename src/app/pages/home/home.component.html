@@ -1,0 +1,82 @@
+<div class="home-container">
+  <!-- Card de bienvenida -->
+  <app-custom-card
+    title="🚀 Página de Inicio"
+    subtitle="Panel principal de la aplicación"
+    gradient="primary">
+
+    <div class="welcome-content">
+      <!-- Loading spinner -->
+      <app-loading-spinner
+        *ngIf="isLoading"
+        message="Cargando usuarios...">
+      </app-loading-spinner>
+
+      <!-- Contenido cuando no está loading -->
+      <div *ngIf="!isLoading" class="fade-in">
+        <p class="lead">{{ welcomeMessage }}</p>
+        <p class="user-count">👥 Usuarios en el sistema: <strong>{{ userCount }}</strong></p>
+
+        <!-- Navegación por tabs -->
+        <app-nav-tabs></app-nav-tabs>
+
+        <!-- Grid moderno -->
+        <div class="component-grid">
+          <!-- Estadísticas -->
+          <app-custom-card
+            title="📊 Estadísticas"
+            subtitle="Resumen del sistema"
+            gradient="success">
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-number">{{ userCount }}</span>
+                <span class="stat-label">Usuarios Totales</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">{{ users.length }}</span>
+                <span class="stat-label">Usuarios Activos</span>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button mat-raised-button color="primary" (click)="onLearnMoreClick()" class="modern-button">
+                Ver Detalles
+              </button>
+              <button mat-stroked-button color="warn" (click)="openClearModal()" class="modern-button">
+                🗑️ Limpiar
+              </button>
+            </div>
+          </app-custom-card>
+
+          <!-- Formulario -->
+          <app-form-example (userAdded)="onUserAdded($event)"></app-form-example>
+        </div>
+
+        <!-- Lista de usuarios -->
+        <app-custom-card
+          title="👥 Lista de Usuarios"
+          subtitle="Todos los usuarios del sistema"
+          gradient="warning">
+          <app-user-list [users]="users"></app-user-list>
+        </app-custom-card>
+      </div>
+    </div>
+  </app-custom-card>
+
+  <!-- Modal de confirmación -->
+  <app-modal-dialog
+    title="⚠️ Confirmar acción"
+    [showModal]="showClearModal"
+    (showModalChange)="showClearModal = $event"
+    (onConfirm)="onClearUsers()"
+    (onCancel)="onModalCancel()">
+
+    <p>¿Estás seguro de que quieres limpiar todos los usuarios?</p>
+    <p><strong>Esta acción no se puede deshacer.</strong></p>
+    <div class="modal-warning">
+      <mat-icon>warning</mat-icon>
+      <span>Se eliminarán {{ userCount }} usuarios</span>
+    </div>
+  </app-modal-dialog>
+</div>

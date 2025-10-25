@@ -1,0 +1,135 @@
+<div class="profile-container">
+  <!-- Información del perfil -->
+  <app-custom-card
+    title="👤 Perfil de Usuario"
+    subtitle="Gestiona tu información personal"
+    gradient="primary">
+
+    <!-- Alerta de éxito -->
+    <app-alert-message
+      *ngIf="showSuccessAlert"
+      type="success"
+      message="Perfil actualizado correctamente"
+      [dismissible]="true">
+    </app-alert-message>
+
+    <div class="profile-header">
+      <div class="avatar-section">
+        <div class="avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="user-info">
+          <h3>{{ currentUser?.name }}</h3>
+          <p class="user-email">{{ currentUser?.email }}</p>
+          <!-- CORREGIDO: Usar UserRole directamente del import -->
+          <span class="user-role">{{ getRoleDisplayName(currentUser?.role!) }}</span>
+        </div>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="toggleEdit()"
+        class="edit-btn">
+        <mat-icon>{{ isEditing ? 'cancel' : 'edit' }}</mat-icon>
+        {{ isEditing ? 'Cancelar' : 'Editar Perfil' }}
+      </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Formulario de perfil -->
+    <form [formGroup]="profileForm" (ngSubmit)="onProfileSubmit()" class="profile-form">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre completo</mat-label>
+          <input matInput formControlName="name" [readonly]="!isEditing">
+          <mat-error *ngIf="profileForm.get('name')?.hasError('required')">
+            El nombre es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" [readonly]="!isEditing">
+          <mat-error *ngIf="profileForm.get('email')?.hasError('required')">
+            El email es requerido
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="phone" [readonly]="!isEditing">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Rol</mat-label>
+          <mat-select formControlName="role" [disabled]="!isEditing">
+            <mat-option *ngFor="let role of userRoles" [value]="role">
+              {{ getRoleDisplayName(role) }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <button
+        *ngIf="isEditing"
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="!profileForm.valid"
+        class="save-btn">
+        <mat-icon>save</mat-icon>
+        Guardar Cambios
+      </button>
+    </form>
+  </app-custom-card>
+
+  <!-- Cambio de contraseña -->
+  <app-custom-card
+    title="🔒 Cambiar Contraseña"
+    subtitle="Actualiza tu contraseña de acceso"
+    gradient="warning">
+
+    <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()" class="password-form">
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña actual</mat-label>
+          <input matInput formControlName="currentPassword" type="password">
+          <mat-error *ngIf="passwordForm.get('currentPassword')?.hasError('required')">
+            La contraseña actual es requerida
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nueva contraseña</mat-label>
+          <input matInput formControlName="newPassword" type="password">
+          <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('required')">
+            La nueva contraseña es requerida
+          </mat-error>
+          <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('minlength')">
+            Mínimo 6 caracteres
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Confirmar contraseña</mat-label>
+          <input matInput formControlName="confirmPassword" type="password">
+          <mat-error *ngIf="passwordForm.get('confirmPassword')?.hasError('required')">
+            Confirma tu contraseña
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="!passwordForm.valid"
+        class="save-btn">
+        <mat-icon>lock_reset</mat-icon>
+        Cambiar Contraseña
+      </button>
+    </form>
+  </app-custom-card>
+</div>

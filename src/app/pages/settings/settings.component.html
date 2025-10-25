@@ -1,0 +1,91 @@
+<div class="settings-container">
+  <mat-card class="settings-card">
+    <mat-card-header>
+      <mat-card-title>⚙️ Configuración</mat-card-title>
+      <mat-card-subtitle>Personaliza tu experiencia</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Tema -->
+      <div class="setting-section">
+        <h3>🎨 Apariencia</h3>
+        <div class="setting-item">
+          <label>Tema</label>
+          <mat-select [(ngModel)]="currentTheme" (selectionChange)="onThemeChange()">
+            <mat-option *ngFor="let theme of themes" [value]="theme">
+              {{ getThemeDisplayName(theme) }}
+            </mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Notificaciones -->
+      <div class="setting-section">
+        <h3>🔔 Notificaciones</h3>
+        <div class="setting-item">
+          <label>Activar notificaciones</label>
+          <mat-slide-toggle
+            [(ngModel)]="enableNotifications"
+            (change)="onNotificationToggle()">
+          </mat-slide-toggle>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Privacidad -->
+      <div class="setting-section">
+        <h3>📊 Analytics</h3>
+        <div class="setting-item">
+          <label>Compartir datos de uso</label>
+          <mat-slide-toggle
+            [(ngModel)]="enableAnalytics"
+            (change)="onAnalyticsToggle()">
+          </mat-slide-toggle>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Idioma y Zona horaria -->
+      <div class="setting-section">
+        <h3>🌐 Regional</h3>
+        <div class="setting-item">
+          <label>Idioma</label>
+          <mat-select [(ngModel)]="language" (selectionChange)="onLanguageChange()">
+            <mat-option *ngFor="let lang of languages" [value]="lang.value">
+              {{ lang.label }}
+            </mat-option>
+          </mat-select>
+        </div>
+        <div class="setting-item">
+          <label>Zona horaria</label>
+          <mat-select [(ngModel)]="timezone" (selectionChange)="onTimezoneChange()">
+            <mat-option *ngFor="let tz of timezones" [value]="tz.value">
+              {{ tz.label }}
+            </mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Datos -->
+      <div class="setting-section">
+        <h3>💾 Datos</h3>
+        <div class="action-buttons">
+          <button mat-raised-button color="primary" (click)="exportData()">
+            <mat-icon>download</mat-icon>
+            Exportar Configuración
+          </button>
+          <button mat-stroked-button color="warn" (click)="clearData()">
+            <mat-icon>delete</mat-icon>
+            Limpiar Datos
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
