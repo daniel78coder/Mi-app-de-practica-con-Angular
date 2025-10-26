@@ -17,9 +17,14 @@ export const routes: Routes = [
       import('./pages/about/about.component').then(c => c.AboutComponent)
   },
   {
-    path: 'dashboard',  // ← Nueva ruta
+    path: 'dashboard',
     loadComponent: () =>
       import('./pages/dashboard/dashboard.component').then(c => c.DashboardComponent)
+  },
+  {
+    path: 'users',  // ← RUTA CORREGIDA
+    loadComponent: () =>
+      import('./components/feature/user-list/user-list.component').then(c => c.UserListComponent)
   },
   {
     path: '**',
